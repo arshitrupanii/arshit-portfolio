@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
@@ -62,6 +63,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col">
           <div className="flex flex-1 flex-col">{children}</div>
         </div>
+        <Analytics />
       </body>
     </html>
   );
