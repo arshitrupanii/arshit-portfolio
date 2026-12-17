@@ -35,6 +35,14 @@ const SIMPLE_ICON_SLUGS: Record<string, string> = {
   jira: "jira",
 };
 
+const LIGHT_ICON_NAMES = new Set([
+  "socket.io",
+  "express",
+  "express.js",
+  "next.js",
+  "github",
+]);
+
 interface TechBadgeProps {
   name: string;
   size?: "sm" | "md";
@@ -47,15 +55,22 @@ export function TechBadge({
   className = "",
 }: TechBadgeProps) {
   const [imgError, setImgError] = useState(false);
-  const slug = SIMPLE_ICON_SLUGS[name.trim().toLowerCase()];
+  const normalizedName = name.trim().toLowerCase();
+  const slug = SIMPLE_ICON_SLUGS[normalizedName];
+  const iconSrc =
+    normalizedName === "java"
+      ? "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+      : slug
+        ? `https://cdn.simpleicons.org/${slug}${LIGHT_ICON_NAMES.has(normalizedName) ? "/FFFFFF" : ""}`
+        : undefined;
   const iconSize = size === "md" ? "h-4 w-4" : "h-3.5 w-3.5";
   const initial = name.trim().charAt(0).toUpperCase();
 
   return (
     <span className={`inline-flex max-w-full items-center gap-1.5 ${className}`}>
-      {slug && !imgError ? (
+      {iconSrc && !imgError ? (
         <img
-          src={`https://cdn.simpleicons.org/${slug}`}
+          src={iconSrc}
           alt=""
           className={`shrink-0 ${iconSize}`}
           loading="lazy"
